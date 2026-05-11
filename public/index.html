@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LILA Black — Player Journey Visualization</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header id="topbar">
+    <div id="topbar-title">
+      <span class="logo">LILA BLACK</span>
+      <span class="subtitle">Player Journey Visualization</span>
+    </div>
+    <nav id="mode-tabs">
+      <button id="btn-journey" class="mode-btn active" data-mode="journey">Journey</button>
+      <button id="btn-heatmap" class="mode-btn" data-mode="heatmap">Heatmap</button>
+    </nav>
+    <div id="map-tabs"></div>
+  </header>
+
+  <!-- Main layout -->
+  <div id="main">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <section class="sidebar-section">
+        <h3>Filters</h3>
+        <label class="filter-label">Date</label>
+        <div id="date-filter"></div>
+        <label class="filter-label">Match</label>
+        <select id="match-select">
+          <option value="">Select a match…</option>
+        </select>
+      </section>
+
+      <!-- Journey mode controls -->
+      <section id="journey-controls" class="sidebar-section">
+        <h3>Display</h3>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="show-paths" checked /> Paths</label>
+          <label><input type="checkbox" id="show-dots" checked /> Players</label>
+        </div>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="show-kills" checked /> Kills</label>
+          <label><input type="checkbox" id="show-deaths" checked /> Deaths</label>
+        </div>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="show-loot" checked /> Loot</label>
+          <label><input type="checkbox" id="show-storm" checked /> Storm</label>
+        </div>
+      </section>
+
+      <!-- Heatmap mode controls -->
+      <section id="heatmap-controls" class="sidebar-section hidden">
+        <h3>Heatmap Layer</h3>
+        <div id="heatmap-type-btns">
+          <button class="hm-btn active" data-type="traffic">Traffic</button>
+          <button class="hm-btn" data-type="kills">Kills</button>
+          <button class="hm-btn" data-type="deaths">Deaths</button>
+          <button class="hm-btn" data-type="loot">Loot</button>
+        </div>
+      </section>
+
+      <!-- Legend -->
+      <section class="sidebar-section" id="legend">
+        <h3>Legend</h3>
+        <div class="legend-items">
+          <div class="legend-row human-legend">
+            <span class="legend-dot human-dot"></span> Human player
+          </div>
+          <div class="legend-row bot-legend">
+            <span class="legend-dot bot-dot"></span> Bot
+          </div>
+          <div class="legend-row">
+            <span class="legend-icon kill-icon">✕</span> Kill
+          </div>
+          <div class="legend-row">
+            <span class="legend-icon death-icon">☠</span> Death
+          </div>
+          <div class="legend-row">
+            <span class="legend-icon loot-icon">◆</span> Loot
+          </div>
+          <div class="legend-row">
+            <span class="legend-icon storm-icon">⚡</span> Storm Death
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="sidebar-section" id="match-stats">
+        <h3>Match Info</h3>
+        <div id="stats-content">
+          <p class="muted">Select a match to view stats.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Map container -->
+    <div id="map-container">
+      <div id="map"></div>
+      <div id="map-placeholder">
+        <div class="placeholder-text">
+          <div class="placeholder-icon">🗺</div>
+          <p>Select a map and match to begin</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline bar -->
+  <footer id="timeline-bar">
+    <div id="timeline-controls">
+      <button id="btn-play" title="Play/Pause">▶</button>
+      <button id="btn-reset" title="Reset">⟳</button>
+      <span id="time-display">0.00s</span>
+      <div id="scrubber-wrap">
+        <input type="range" id="scrubber" min="0" max="100" value="0" step="0.1" />
+      </div>
+      <span id="duration-display">0.00s</span>
+      <div id="speed-btns">
+        <button class="speed-btn" data-speed="10">10×</button>
+        <button class="speed-btn" data-speed="25">25×</button>
+        <button class="speed-btn active" data-speed="50">50×</button>
+        <button class="speed-btn" data-speed="100">100×</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="hidden">
+    <div class="loading-spinner"></div>
+    <p>Loading…</p>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip" class="hidden"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="js/dataLoader.js?v=7"></script>
+  <script src="js/mapView.js?v=7"></script>
+  <script src="js/timeline.js?v=7"></script>
+  <script src="js/heatmap.js?v=7"></script>
+  <script src="js/filters.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "maps": {
+    "AmbroseValley": {
+      "minimapFile": "AmbroseValley.jpg",
+      "scale": 900,
+      "originX": -370,
+      "originZ": -473,
+      "imgSize": 1024
+    },
+    "GrandRift": {
+      "minimapFile": "GrandRift.jpg",
+      "scale": 581,
+      "originX": -290,
+      "originZ": -290,
+      "imgSize": 1024
+    },
+    "Lockdown": {
+      "minimapFile": "Lockdown.jpg",
+      "scale": 1000,
+      "originX": -500,
+      "originZ": -500,
+      "imgSize": 1024
+    }
+  }
+}
